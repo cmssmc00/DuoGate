@@ -261,10 +261,11 @@ class SimplifiedReActStarAgent(StarAgent):
                 if world is not None and getattr(world, "output_misc_directory", None):
                     output_dir = world.output_misc_directory
 
+                # Exclude the initial prompt and its examples from execution evidence.
                 confidence_result = self.confidence_controller.control(
                     proposed_code=code,
                     proposed_content=fixed_output_content,
-                    messages=self.messages,
+                    messages=self.messages[self.num_instruction_messages :],
                     task_instruction=task_instruction,
                     step_index=self.step_number,
                     api_docs_root=api_docs_root,
