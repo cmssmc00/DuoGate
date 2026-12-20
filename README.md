@@ -1,9 +1,10 @@
-# DuoGate: AppWorld Implementation
+# DuoGate: Action and Context Control for Reliable Language Agents
 
-This repository contains the AppWorld implementation of **DuoGate: Action and
-Context Control for Reliable Language Agents**. The supplied configuration enables
-the full method: execution-time action control, conditional reflection and
-curation, admission checks, and reuse of the updated playbook across tasks.
+**Official implementation of DuoGate on AppWorld.**
+
+The supplied configuration enables execution-time action control, conditional
+reflection and curation, admission checks, and reuse of the updated playbook
+across tasks.
 
 This release covers AppWorld only. It contains source code, prompts, one full
 DuoGate configuration, and the original eight-entry initial playbook. Benchmark
@@ -42,27 +43,20 @@ The last command should report Python 3.11.x. If a command is not found, install
 that tool before continuing. The supplied configuration calls a remote model API;
 you do not need to download model weights or have a local GPU for this workflow.
 
-### 2. Download the anonymous source archive
+### 2. Clone the repository
 
-Open the anonymous repository linked in the paper and click **Full repo ZIP**
-in the upper-right corner.
-
-The following example assumes that `DuoGate-56CF.zip` was downloaded to
-`~/Downloads`. Adjust the download directory if needed, and extract into
-a new directory:
+Run these commands from the directory where you want to keep the `DuoGate`
+folder. Git LFS downloads the AppWorld bundles required by `install --repo`.
 
 ```bash
-cd ~/Downloads
-unzip DuoGate-56CF.zip -d DuoGate-anonymous
-cd DuoGate-anonymous
+git lfs install
+git clone https://github.com/cmssmc00/DuoGate.git
+cd DuoGate
+git lfs pull
 ```
 
 You should now see `README.md`, `pyproject.toml`, `src/`, and `experiments/`.
 Run all remaining commands from this project root.
-
-This archive-based installation does not require Git or Git LFS.
-Continue with Step 3 to create the Python environment and install both
-local packages.
 
 ### 3. Install both Python packages
 
@@ -299,12 +293,6 @@ unknown. The payment-direction checks, collection mismatch checks, and context
 admission checks are retained.
 
 ## Attribution and licensing
-
-The execution environment and packaging are derived from
-[AppWorld](https://github.com/stonybrooknlp/appworld). The reflection and curation
-workflow is adapted from [ACE-AppWorld](https://github.com/ace-agent/ace-appworld).
-Upstream notices and package metadata are retained. See `LICENSE` and
-`THIRD_PARTY_NOTICES.md` for attribution and the protected-bundle boundary.
 
 The execution environment and packaging are derived from
 [AppWorld](https://github.com/stonybrooknlp/appworld). The reflection and curation
